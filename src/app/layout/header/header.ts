@@ -8,8 +8,7 @@ import { HeaderActions } from '../header-actions/header-actions';
   template: `
     <mat-toolbar class="w-full elevated py-2">
       <div class="max-w-[1200px] mx-auto w-full flex justify-between items-center">
-        <span class="text-xl font-bold">The Nexus Store</span
-        ><app-header-actions></app-header-actions>
+        <a href="#" class="text-xl font-bold">The Nexus</a><app-header-actions></app-header-actions>
       </div>
     </mat-toolbar>
   `,
