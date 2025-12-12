@@ -6,7 +6,11 @@ import { Footer } from './layout/footer/footer';
 @Component({
   selector: 'app-root',
   imports: [RouterOutlet, Header, Footer],
-  template: ` <app-header /><router-outlet /><app-footer /> `,
+  template: `
+    <app-header />
+    <main class="max-w-[1200px] mx-auto py-16"><router-outlet /></main>
+    <app-footer />
+  `,
   styles: [],
 })
 export class App {}
