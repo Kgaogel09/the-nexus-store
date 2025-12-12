@@ -5,8 +5,8 @@ import { MatIcon } from '@angular/material/icon';
   selector: 'app-footer',
   imports: [MatIcon],
   template: `
-    <footer class="bg-gray-900 text-white p-6 fixed bottom-0 w-full">
-      <div class="max-w-[1200px] mx-auto">
+    <footer class="bg-gray-900 text-white p-6 w-full">
+      <div class="max-w-[1440px] mx-auto">
         <div class="flex flex-col md:flex-row justify-between items-center">
           <div class="mb-4 md:mb-0">
             <div class="flex items-center gap-2">
