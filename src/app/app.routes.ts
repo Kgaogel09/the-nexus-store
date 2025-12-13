@@ -15,5 +15,5 @@ export const routes: Routes = [
     loadComponent: () =>
       import('./pages/product-details/product-details').then((m) => m.ProductDetails),
   },
-  { path: '**', redirectTo: 'products' },
+  { path: '**', redirectTo: 'products/all' },
 ];
