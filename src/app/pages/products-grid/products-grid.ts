@@ -5,6 +5,7 @@ import { MatNavList, MatListItem, MatListItemTitle } from '@angular/material/lis
 import { RouterLink } from '@angular/router';
 import { MatMenuModule } from '@angular/material/menu';
 import { MatIcon } from '@angular/material/icon';
+import { MatButton } from '@angular/material/button';
 
 type SortType = 'name' | 'price' | 'inStock' | 'default';
 
@@ -18,6 +19,7 @@ type SortType = 'name' | 'price' | 'inStock' | 'default';
     RouterLink,
     MatMenuModule,
     MatIcon,
+    MatButton,
   ],
   template: `
     <div class="flex justify-between items-center my-6">
@@ -31,7 +33,12 @@ type SortType = 'name' | 'price' | 'inStock' | 'default';
           [class.!bg-gray-900]="isActive"
           [class.!bg-white]="!isActive"
         >
-          <span matListItemTitle [class.!text-gray-900]="!isActive" [class.!text-white]="isActive">
+          <span
+            matListItemTitle
+            class="!font-medium"
+            [class.!text-gray-900]="!isActive"
+            [class.!text-white]="isActive"
+          >
             {{ category === 'all' ? 'all categories' : category }}
           </span>
         </mat-list-item>
@@ -39,7 +46,12 @@ type SortType = 'name' | 'price' | 'inStock' | 'default';
       </mat-nav-list>
 
       <div class="flex items-center">
-        <button matButton [matMenuTriggerFor]="sortMenu">
+        <button
+          [hidden]="sortedProducts().length <= 1"
+          matButton
+          [matMenuTriggerFor]="sortMenu"
+          class="!text-gray-900"
+        >
           <div class="flex items-center gap-2 font-medium capitalize">
             <span> Sort by {{ getSortLabel() }}</span>
             <mat-icon fontIcon="keyboard_arrow_down"></mat-icon>
@@ -65,9 +77,14 @@ type SortType = 'name' | 'price' | 'inStock' | 'default';
     </h1>
     <p class="text-base text-gray-600">Viewing {{ sortedProducts().length }} products</p>
     <div class="responsive-grid mt-6">
-      @for(product of sortedProducts(); track product.id) {
+      @for(product of visibleProducts(); track product.id) {
       <app-product-card [product]="product" /> }
     </div>
+    @if (visibleCount() < sortedProducts().length) {
+    <div class="flex justify-center my-12">
+      <button class="!text-gray-900" matButton="elevated" (click)="loadMore()">Load More</button>
+    </div>
+    }
   `,
   styles: ``,
 })
@@ -75,6 +92,9 @@ export class ProductsGrid {
   category = input<string>('all');
 
   sortBy = signal<SortType>('default');
+
+  pageSize: number = 8; // how many products to show initially
+  visibleCount = signal<number>(this.pageSize);
 
   products = signal<Product[]>([
     {
@@ -284,6 +304,10 @@ export class ProductsGrid {
     }
   });
 
+  visibleProducts = computed(() => {
+    return this.sortedProducts().slice(0, this.visibleCount());
+  });
+
   categories = signal<string[]>([
     'all',
     'electronics',
@@ -309,5 +333,11 @@ export class ProductsGrid {
   getSortLabel(): string {
     const option = this.sortOptions.find((opt) => opt.value === this.sortBy());
     return option?.label || 'Sort';
+  }
+
+  loadMore(): void {
+    const total = this.sortedProducts().length;
+    const newCount = this.visibleCount() + 4;
+    this.visibleCount.set(Math.min(newCount, total));
   }
 }
