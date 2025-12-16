@@ -3,10 +3,22 @@ import { Product } from '../../models/products';
 import { ProductCard } from '../../components/product-card/product-card';
 import { MatNavList, MatListItem, MatListItemTitle } from '@angular/material/list';
 import { RouterLink } from '@angular/router';
+import { MatMenuModule } from '@angular/material/menu';
+import { MatIcon } from '@angular/material/icon';
+
+type SortType = 'name' | 'price' | 'inStock' | 'default';
 
 @Component({
   selector: 'app-products-grid',
-  imports: [ProductCard, MatNavList, MatListItem, MatListItemTitle, RouterLink],
+  imports: [
+    ProductCard,
+    MatNavList,
+    MatListItem,
+    MatListItemTitle,
+    RouterLink,
+    MatMenuModule,
+    MatIcon,
+  ],
   template: `
     <div class="flex justify-between items-center my-6">
       <mat-nav-list class="!flex gap-3">
@@ -26,17 +38,34 @@ import { RouterLink } from '@angular/router';
         }
       </mat-nav-list>
 
-      <div class="">Sort Place holder</div>
+      <div class="flex items-center">
+        <button matButton [matMenuTriggerFor]="sortMenu">
+          <div class="flex items-center gap-2 font-medium capitalize">
+            <span> Sort by {{ getSortLabel() }}</span>
+            <mat-icon fontIcon="keyboard_arrow_down"></mat-icon>
+          </div>
+        </button>
+        <mat-menu #sortMenu="matMenu">
+          @for (option of sortOptions; track option.value) {
+          <button mat-menu-item (click)="setSort(option.value)">
+            <div class="flex justify-between items-center w-full gap-4">
+              <span>{{ option.label }}</span>
+              @if (sortBy() === option.value) {
+              <mat-icon class="!text-base !m-0 !p-0">check_small</mat-icon>
+              }
+            </div>
+          </button>
+          }
+        </mat-menu>
+      </div>
     </div>
 
     <h1 class="text-2xl font-bold text-gray-900 capitalize">
       {{ category() === 'all' ? 'all categories' : category() }}
     </h1>
-    <p class="text-base text-gray-600">
-      Viewing {{ filteredProducts().length }} products results which match your filter
-    </p>
+    <p class="text-base text-gray-600">Viewing {{ sortedProducts().length }} products</p>
     <div class="responsive-grid mt-6">
-      @for(product of filteredProducts(); track product.id) {
+      @for(product of sortedProducts(); track product.id) {
       <app-product-card [product]="product" /> }
     </div>
   `,
@@ -44,6 +73,8 @@ import { RouterLink } from '@angular/router';
 })
 export class ProductsGrid {
   category = input<string>('all');
+
+  sortBy = signal<SortType>('default');
 
   products = signal<Product[]>([
     {
@@ -77,7 +108,7 @@ export class ProductsGrid {
       imageUrl: 'https://images.unsplash.com/photo-1505692794403-34d0984388bd',
       reviewCount: 42,
       inStock: false,
-      category: 'Home',
+      category: 'home',
     },
     {
       id: 'p-004',
@@ -226,8 +257,31 @@ export class ProductsGrid {
 
   filteredProducts = computed(() => {
     if (this.category() === 'all') return this.products();
+    const selected = this.category().toLowerCase();
+    return this.products().filter((p) => p.category.toLowerCase() === selected);
+  });
 
-    return this.products().filter((p) => p.category === this.category());
+  sortedProducts = computed(() => {
+    const products = this.filteredProducts();
+    const sortType = this.sortBy();
+    const sorted = [...products];
+
+    switch (sortType) {
+      case 'name':
+        return sorted.sort((a, b) => a.name.localeCompare(b.name));
+
+      case 'price':
+        return sorted.sort((a, b) => a.price - b.price);
+
+      case 'inStock':
+        return sorted.sort((a, b) => {
+          const stockDiff = Number(b.inStock) - Number(a.inStock); // true=1, false=0
+          return stockDiff || a.name.localeCompare(b.name);
+        });
+
+      default:
+        return sorted;
+    }
   });
 
   categories = signal<string[]>([
@@ -240,4 +294,20 @@ export class ProductsGrid {
     'outdoors',
     'stationery',
   ]);
+
+  sortOptions = [
+    { value: 'default' as SortType, label: 'Our picks' },
+    { value: 'name' as SortType, label: 'Name' },
+    { value: 'price' as SortType, label: 'Price' },
+    { value: 'inStock' as SortType, label: 'In stock' },
+  ];
+
+  setSort(type: SortType): void {
+    this.sortBy.set(type);
+  }
+
+  getSortLabel(): string {
+    const option = this.sortOptions.find((opt) => opt.value === this.sortBy());
+    return option?.label || 'Sort';
+  }
 }
