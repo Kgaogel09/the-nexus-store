@@ -9,7 +9,7 @@ import { RouterLink } from '@angular/router';
   imports: [ProductCard, MatNavList, MatListItem, MatListItemTitle, RouterLink],
   template: `
     <div class="flex justify-between items-center my-6">
-      <mat-nav-list class="!flex flex-1 gap-3">
+      <mat-nav-list class="!flex gap-3">
         @for (category of categories(); track category) { @let isActive = category ===
         this.category();
         <mat-list-item
