@@ -275,7 +275,7 @@ export class ProductsGrid {
 
       case 'inStock':
         return sorted.sort((a, b) => {
-          const stockDiff = Number(b.inStock) - Number(a.inStock); // true=1, false=0
+          const stockDiff = Number(b.inStock) - Number(a.inStock);
           return stockDiff || a.name.localeCompare(b.name);
         });
 
