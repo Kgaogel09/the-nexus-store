@@ -1,14 +1,42 @@
 import { Component, computed, input, signal } from '@angular/core';
 import { Product } from '../../models/products';
 import { ProductCard } from '../../components/product-card/product-card';
+import { MatNavList, MatListItem, MatListItemTitle } from '@angular/material/list';
+import { RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-products-grid',
-  imports: [ProductCard],
+  imports: [ProductCard, MatNavList, MatListItem, MatListItemTitle, RouterLink],
   template: `
-    <h1 class="text-2xl font-bold text-gray-900 mb-6">{{ category() }}</h1>
-    <div class="responsive-grid">
-      @for(product of products(); track product.id) {
+    <div class="flex justify-between items-center my-6">
+      <mat-nav-list class="!flex flex-1 gap-3">
+        @for (category of categories(); track category) { @let isActive = category ===
+        this.category();
+        <mat-list-item
+          [routerLink]="['/products', category]"
+          [activated]="isActive"
+          class="!rounded-md !w-auto border border-gray-900 !h-[40px] capitalize"
+          [class.!bg-gray-900]="isActive"
+          [class.!bg-white]="!isActive"
+        >
+          <span matListItemTitle [class.!text-gray-900]="!isActive" [class.!text-white]="isActive">
+            {{ category === 'all' ? 'all categories' : category }}
+          </span>
+        </mat-list-item>
+        }
+      </mat-nav-list>
+
+      <div class="">Sort Place holder</div>
+    </div>
+
+    <h1 class="text-2xl font-bold text-gray-900 capitalize">
+      {{ category() === 'all' ? 'all categories' : category() }}
+    </h1>
+    <p class="text-base text-gray-600">
+      Viewing {{ filteredProducts().length }} products results which match your filter
+    </p>
+    <div class="responsive-grid mt-6">
+      @for(product of filteredProducts(); track product.id) {
       <app-product-card [product]="product" /> }
     </div>
   `,
@@ -22,12 +50,12 @@ export class ProductsGrid {
       id: 'p-001',
       name: 'Apex Wireless Headphones',
       description: 'Over-ear wireless headphones with clean sound and long battery life.',
-      brand: 'Apex Audio',
+      brand: 'Apex audio',
       price: 1499,
       imageUrl: 'https://images.unsplash.com/photo-1519046904884-53103b34b206',
       reviewCount: 128,
       inStock: true,
-      category: 'Electronics',
+      category: 'electronics',
     },
     {
       id: 'p-002',
@@ -38,7 +66,7 @@ export class ProductsGrid {
       imageUrl: 'https://images.unsplash.com/photo-1511707171634-5f897ff02aa9',
       reviewCount: 86,
       inStock: true,
-      category: 'Wearables',
+      category: 'wearables',
     },
     {
       id: 'p-003',
@@ -60,7 +88,7 @@ export class ProductsGrid {
       imageUrl: 'https://images.unsplash.com/photo-1583225205283-4a94c7061c3b',
       reviewCount: 201,
       inStock: true,
-      category: 'Accessories',
+      category: 'accessories',
     },
     {
       id: 'p-005',
@@ -71,7 +99,7 @@ export class ProductsGrid {
       imageUrl: 'https://images.unsplash.com/photo-1519677100203-a0e668c92439',
       reviewCount: 65,
       inStock: true,
-      category: 'Audio',
+      category: 'audio',
     },
     {
       id: 'p-006',
@@ -82,7 +110,7 @@ export class ProductsGrid {
       imageUrl: 'https://images.unsplash.com/photo-1517336714731-489689fd1ca8',
       reviewCount: 59,
       inStock: true,
-      category: 'Electronics',
+      category: 'electronics',
     },
     {
       id: 'p-007',
@@ -93,18 +121,18 @@ export class ProductsGrid {
       imageUrl: 'https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f',
       reviewCount: 33,
       inStock: true,
-      category: 'Bags',
+      category: 'bags',
     },
     {
       id: 'p-008',
-      name: 'Nimbus Running Shoes',
-      description: 'Breathable running shoes designed for comfort and grip.',
+      name: 'Nimbus wrist band',
+      description: 'Breathable wrist band designed for comfort and grip.',
       brand: 'Airstride',
       price: 1299,
       imageUrl: 'https://images.unsplash.com/photo-1519744792095-2f2205e87b6f',
       reviewCount: 144,
       inStock: true,
-      category: 'Footwear',
+      category: 'accessories',
     },
     {
       id: 'p-009',
@@ -115,7 +143,7 @@ export class ProductsGrid {
       imageUrl: 'https://images.unsplash.com/photo-1503341455253-b2e723bb3dbb',
       reviewCount: 27,
       inStock: true,
-      category: 'Accessories',
+      category: 'accessories',
     },
     {
       id: 'p-010',
@@ -126,7 +154,7 @@ export class ProductsGrid {
       imageUrl: 'https://images.unsplash.com/photo-1516269923456-14d99e3f0bec',
       reviewCount: 112,
       inStock: false,
-      category: 'Wearables',
+      category: 'wearables',
     },
     {
       id: 'p-011',
@@ -137,7 +165,7 @@ export class ProductsGrid {
       imageUrl: 'https://images.unsplash.com/photo-1587825140708-9810f9f4fcaa',
       reviewCount: 88,
       inStock: true,
-      category: 'Electronics',
+      category: 'electronics',
     },
     {
       id: 'p-012',
@@ -148,7 +176,7 @@ export class ProductsGrid {
       imageUrl: 'https://images.unsplash.com/photo-1587829741301-dc798b83add3',
       reviewCount: 61,
       inStock: true,
-      category: 'Electronics',
+      category: 'electronics',
     },
     {
       id: 'p-013',
@@ -159,7 +187,7 @@ export class ProductsGrid {
       imageUrl: 'https://images.unsplash.com/photo-1557425529-b1ae9c141e7d',
       reviewCount: 74,
       inStock: true,
-      category: 'Outdoors',
+      category: 'outdoors',
     },
     {
       id: 'p-014',
@@ -170,7 +198,7 @@ export class ProductsGrid {
       imageUrl: 'https://images.unsplash.com/photo-1591047139829-d91aecb6caea',
       reviewCount: 98,
       inStock: true,
-      category: 'Audio',
+      category: 'audio',
     },
     {
       id: 'p-015',
@@ -181,7 +209,7 @@ export class ProductsGrid {
       imageUrl: 'https://images.unsplash.com/photo-1528605248644-14dd04022da1',
       reviewCount: 53,
       inStock: true,
-      category: 'Bags',
+      category: 'bags',
     },
     {
       id: 'p-016',
@@ -192,7 +220,7 @@ export class ProductsGrid {
       imageUrl: 'https://images.unsplash.com/photo-1508154048109-de555266b9c5',
       reviewCount: 22,
       inStock: true,
-      category: 'Stationery',
+      category: 'stationery',
     },
   ]);
 
@@ -201,4 +229,15 @@ export class ProductsGrid {
 
     return this.products().filter((p) => p.category === this.category());
   });
+
+  categories = signal<string[]>([
+    'all',
+    'electronics',
+    'wearables',
+    'accessories',
+    'audio',
+    'bags',
+    'outdoors',
+    'stationery',
+  ]);
 }
