@@ -99,7 +99,7 @@ export class ProductsGrid {
 
   sortBy = signal<SortType>('default');
 
-  pageSize: number = 8; // how many products to show initially
+  pageSize: number = 8;
   visibleCount = signal<number>(this.pageSize);
 
   products = signal<Product[]>([
