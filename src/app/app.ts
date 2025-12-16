@@ -8,7 +8,7 @@ import { Footer } from './layout/footer/footer';
   imports: [RouterOutlet, Header, Footer],
   template: `
     <app-header />
-    <main class="max-w-[1440px] mx-auto py-16"><router-outlet /></main>
+    <main class="max-w-[1440px] mx-auto"><router-outlet /></main>
     <app-footer />
   `,
   styles: [],
