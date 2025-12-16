@@ -82,7 +82,13 @@ type SortType = 'name' | 'price' | 'inStock' | 'default';
     </div>
     @if (visibleCount() < sortedProducts().length) {
     <div class="flex justify-center my-12">
-      <button class="!text-gray-900" matButton="elevated" (click)="loadMore()">Load More</button>
+      <button
+        class="!text-gray-900 hover:!bg-gray-900 hover:!text-white !rounded-md"
+        matButton="elevated"
+        (click)="loadMore()"
+      >
+        Load More
+      </button>
     </div>
     }
   `,
