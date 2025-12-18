@@ -11,7 +11,7 @@ import { Store } from '../../store/store';
   selector: 'app-header',
   imports: [MatToolbar, HeaderActions, MatFormField, MatInput, FormsModule, MatIconModule],
   template: `
-    <mat-toolbar class="w-full py-2 shadow-sm">
+    <mat-toolbar class="w-full !py-10 shadow-sm">
       <div class="max-w-[1440px] mx-auto w-full flex justify-between items-center">
         <a href="#" class="text-xl font-bold">The Nexus</a>
         <mat-form-field appearance="fill">
