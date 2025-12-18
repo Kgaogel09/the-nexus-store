@@ -1,17 +1,40 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { MatToolbar } from '@angular/material/toolbar';
 import { HeaderActions } from '../header-actions/header-actions';
+import { MatFormField } from '@angular/material/form-field';
+import { MatInput } from '@angular/material/input';
+import { FormsModule } from '@angular/forms';
+import { MatIconModule } from '@angular/material/icon';
+import { Store } from '../../store/store';
 
 @Component({
   selector: 'app-header',
-  imports: [MatToolbar, HeaderActions],
+  imports: [MatToolbar, HeaderActions, MatFormField, MatInput, FormsModule, MatIconModule],
   template: `
     <mat-toolbar class="w-full py-2 shadow-sm">
       <div class="max-w-[1440px] mx-auto w-full flex justify-between items-center">
-        <a href="#" class="text-xl font-bold">The Nexus</a><app-header-actions></app-header-actions>
+        <a href="#" class="text-xl font-bold">The Nexus</a>
+        <mat-form-field appearance="fill">
+          <mat-icon>search</mat-icon>
+          <input
+            type="search"
+            matInput
+            placeholder="What are you looking for ?"
+            [(ngModel)]="searchTerm"
+            (ngModelChange)="onSearchChange($event)"
+          />
+        </mat-form-field>
+        <app-header-actions />
       </div>
     </mat-toolbar>
   `,
   styles: ``,
 })
-export class Header {}
+export class Header {
+  store = inject(Store);
+  searchTerm = '';
+
+  onSearchChange(term: string) {
+    this.store.setSearchTerm(term);
+  }
+}

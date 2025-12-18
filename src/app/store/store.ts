@@ -16,12 +16,14 @@ import { Toaster } from '../services/toaster';
 export interface StoreState {
   products: Product[];
   category: string;
+  searchTerm: string;
   wishlistItems: Product[];
 }
 
 const initialState: StoreState = {
   products: PRODUCTS_DATA,
   category: 'all',
+  searchTerm: '',
   wishlistItems: [],
 } as StoreState;
 
@@ -30,11 +32,24 @@ export const Store = signalStore(
 
   withState(initialState),
 
-  withComputed(({ products, category, wishlistItems }) => ({
+  withComputed(({ products, category, searchTerm, wishlistItems }) => ({
     filteredProducts: computed(() => {
-      if (category() === 'all') return products();
-      const selected = category().toLowerCase();
-      return products().filter((p) => p.category.toLowerCase() === selected);
+      let filtered = products();
+      
+      if (category() !== 'all') {
+        const selected = category().toLowerCase();
+        filtered = filtered.filter((p) => p.category.toLowerCase() === selected);
+      }
+      
+      if (searchTerm()) {
+        const search = searchTerm().toLowerCase();
+        filtered = filtered.filter((p) => 
+          p.name.toLowerCase().includes(search) || 
+          p.description.toLowerCase().includes(search)
+        );
+      }
+      
+      return filtered;
     }),
     wishlistCount: computed(() => {
       return wishlistItems().length;
@@ -44,6 +59,10 @@ export const Store = signalStore(
   withMethods((store, toaster = inject(Toaster)) => ({
     setCategory: signalMethod<string>((category: string) => {
       patchState(store, { category });
+    }),
+
+    setSearchTerm: signalMethod<string>((searchTerm: string) => {
+      patchState(store, { searchTerm });
     }),
 
     addToWishList: (product: Product) => {

@@ -167,14 +167,31 @@ mat-sidenav {
   );
 }
 
-// Style to fix the weird border with angular material + tailwindcss
-.mdc-notched-outline__notch {
-  border-right: none !important;
-}
-
-//Responsive grid
 .responsive-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(333px, 1fr));
   gap: 1rem;
+}
+
+.mat-mdc-form-field {
+  font-size: 1rem !important;
+  max-width: 24rem !important;
+  width: 100%;
+  margin-top: 1.6rem;
+
+  .mat-icon {
+    font-size: 1.4rem;
+    color: #6f6f72;
+    line-height: 1.2;
+  }
+
+  .mdc-text-field--filled:not(.mdc-text-field--disabled) {
+    background: transparent;
+  }
+
+  .mat-mdc-form-field-infix {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
 }
