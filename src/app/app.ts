@@ -9,7 +9,7 @@ import { Footer } from './layout/footer/footer';
   template: `
     <div class="min-h-screen flex flex-col">
       <app-header />
-      <main class="max-w-[1440px] mx-auto grow w-full"><router-outlet /></main>
+      <main class="max-w-[1440px] mx-auto grow w-full py-4"><router-outlet /></main>
       <app-footer />
     </div>
   `,
