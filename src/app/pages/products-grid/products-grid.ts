@@ -91,7 +91,7 @@ type SortType = 'name' | 'price' | 'inStock' | 'default';
     @if (visibleCount() < sortedProducts().length) {
     <div class="flex justify-center my-12">
       <button
-        class="!text-gray-900 hover:!bg-gray-900 hover:!text-white !rounded-md"
+        class="!text-gray-900 hover:!bg-gray-900 hover:!text-white !rounded-md !py-3 !min-w-[200px]"
         matButton="outlined"
         (click)="loadMore()"
       >
