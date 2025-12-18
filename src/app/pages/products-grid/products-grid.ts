@@ -6,6 +6,7 @@ import { MatMenuModule } from '@angular/material/menu';
 import { MatIcon } from '@angular/material/icon';
 import { MatButton } from '@angular/material/button';
 import { Store } from '../../store/store';
+import { FavoriteButton } from '../../components/favorite-button/favorite-button';
 
 type SortType = 'name' | 'price' | 'inStock' | 'default';
 
@@ -20,6 +21,7 @@ type SortType = 'name' | 'price' | 'inStock' | 'default';
     MatMenuModule,
     MatIcon,
     MatButton,
+    FavoriteButton,
   ],
   template: `
     <div class="flex justify-between items-center my-6">
@@ -78,13 +80,19 @@ type SortType = 'name' | 'price' | 'inStock' | 'default';
     <p class="text-base text-gray-600">Viewing {{ sortedProducts().length }} products</p>
     <div class="responsive-grid mt-6">
       @for(product of visibleProducts(); track product.id) {
-      <app-product-card [product]="product" /> }
+      <app-product-card [product]="product"
+        ><app-favorite-button
+          class="!absolute right-3 top-3 z-10"
+          [product]="product"
+          [isFavorites]="false"
+      /></app-product-card>
+      }
     </div>
     @if (visibleCount() < sortedProducts().length) {
     <div class="flex justify-center my-12">
       <button
         class="!text-gray-900 hover:!bg-gray-900 hover:!text-white !rounded-md"
-        matButton="elevated"
+        matButton="outlined"
         (click)="loadMore()"
       >
         Load More
