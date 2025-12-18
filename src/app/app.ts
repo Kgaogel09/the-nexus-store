@@ -7,9 +7,11 @@ import { Footer } from './layout/footer/footer';
   selector: 'app-root',
   imports: [RouterOutlet, Header, Footer],
   template: `
-    <app-header />
-    <main class="max-w-[1440px] mx-auto"><router-outlet /></main>
-    <app-footer />
+    <div class="min-h-screen flex flex-col">
+      <app-header />
+      <main class="max-w-[1440px] mx-auto grow w-full"><router-outlet /></main>
+      <app-footer />
+    </div>
   `,
   styles: [],
 })
