@@ -17,14 +17,12 @@ export interface StoreState {
   products: Product[];
   category: string;
   wishlistItems: Product[];
-  wishlistCount: number | undefined;
 }
 
 const initialState: StoreState = {
   products: PRODUCTS_DATA,
   category: 'all',
   wishlistItems: [],
-  wishlistCount: 0,
 } as StoreState;
 
 export const Store = signalStore(
@@ -63,6 +61,11 @@ export const Store = signalStore(
         wishlistItems: store.wishlistItems().filter((p) => p.id !== product.id),
       });
       toaster.error('Item removed from wishlist');
+    },
+
+    clearWishlist: () => {
+      patchState(store, { wishlistItems: [] });
+      toaster.error('Favourites cleared');
     },
   }))
 );
