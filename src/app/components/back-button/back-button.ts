@@ -10,7 +10,7 @@ import { RouterLink } from '@angular/router';
     <button
       matButton
       [routerLink]="navigateTo() ?? null"
-      class="-ms-2 flex items-center gap-1 !capitalize"
+      class="-ms-2 flex items-center gap-1 !capitalize !text-gray-600"
     >
       <mat-icon fontIcon="arrow_back"></mat-icon>{{ label() }}
     </button>
