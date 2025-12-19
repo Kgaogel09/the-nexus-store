@@ -21,11 +21,26 @@ export interface StoreState {
   selectedItemId: string;
 }
 
+const loadWishlistFromStorage = (): Product[] => {
+  try {
+    const stored = localStorage.getItem('nexus-wishlist');
+    return stored ? JSON.parse(stored) : [];
+  } catch {
+    return [];
+  }
+};
+
+const saveWishlistToStorage = (wishlist: Product[]) => {
+  try {
+    localStorage.setItem('nexus-wishlist', JSON.stringify(wishlist));
+  } catch {}
+};
+
 const initialState: StoreState = {
   products: PRODUCTS_DATA,
   category: 'all',
   searchTerm: '',
-  wishlistItems: [],
+  wishlistItems: loadWishlistFromStorage(),
   selectedItemId: '',
 } as StoreState;
 
@@ -83,18 +98,20 @@ export const Store = signalStore(
         }
       });
       patchState(store, { wishlistItems: updatedWishlistItems });
+      saveWishlistToStorage(updatedWishlistItems);
 
       toaster.success('Item added to wishlist');
     },
     removeFromWishList: (product: Product) => {
-      patchState(store, {
-        wishlistItems: store.wishlistItems().filter((p) => p.id !== product.id),
-      });
+      const updatedWishlistItems = store.wishlistItems().filter((p) => p.id !== product.id);
+      patchState(store, { wishlistItems: updatedWishlistItems });
+      saveWishlistToStorage(updatedWishlistItems);
       toaster.error('Item removed from wishlist');
     },
 
     clearWishlist: () => {
       patchState(store, { wishlistItems: [] });
+      saveWishlistToStorage([]);
       toaster.error('Favourites cleared');
     },
   }))
