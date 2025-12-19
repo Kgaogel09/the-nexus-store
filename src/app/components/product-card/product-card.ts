@@ -8,18 +8,21 @@ import { RouterLink } from '@angular/router';
   selector: 'app-product-card',
   imports: [DecimalPipe, RouterLink],
   template: `
-    <div class="cursor-pointer overflow-hidden flex flex-col h-full relative">
+    <div
+      class="cursor-pointer overflow-hidden flex flex-col h-full relative transition-all duration-200 ease-out hover:-translate-y-1 hover:shadow-sm"
+    >
       <img
         [src]="product().imageUrl"
         alt="{{ product().name }} product image"
         class="w-full h-[450px] object-cover"
         [routerLink]="['/product', product().id]"
+        [style.view-transition-name]="'product-image' + product().id"
       />
 
       <ng-content />
 
       <div
-        class="flex flex-col flex-1 py-8 gap-2"
+        class="flex flex-col flex-1 py-8 gap-2 px-2"
         [tabindex]="product().id"
         role="button"
         [routerLink]="['/product', product().id]"

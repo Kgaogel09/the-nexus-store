@@ -22,7 +22,12 @@ import { MatIconButton, MatAnchor } from '@angular/material/button';
       <app-back-button label="continue shopping" [navigateTo]="backRoute()" />
       @if (store.selectedItem(); as item){
       <div class="flex gap-8 my-8">
-        <img [src]="item.imageUrl" [alt]="item.name" class="w-[500px] h-[500px] object-cover" />
+        <img
+          [src]="item.imageUrl"
+          [alt]="item.name"
+          class="w-[500px] h-[500px] object-cover"
+          [style.view-transition-name]="'product-image' + item.id"
+        />
         <div class="flex-1">
           <div class="text-xs rounded-xl bg-gray-100 px-2 py-1 w-fit mb-2">
             {{ item.category | titlecase }}

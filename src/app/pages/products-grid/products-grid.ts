@@ -85,6 +85,7 @@ type SortType = 'name' | 'price' | 'inStock' | 'default';
           class="!absolute right-3 top-3 z-10 !bg-white !border-0 rounded-md shadow-md transition-all duration-200 hover:scale-110 hover:shadow-lg"
           [product]="product"
           [isFavorites]="false"
+          [style.view-transition-name]="'favorite-button' + product.id"
       /></app-product-card>
       }
     </div>
