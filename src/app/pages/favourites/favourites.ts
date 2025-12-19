@@ -22,7 +22,7 @@ import { RouterLink } from '@angular/router';
         @for(product of store.wishlistItems(); track product.id) {
         <app-product-card [product]="product">
           <app-favorite-button
-            class="!absolute right-3 top-3 z-10"
+            class="!absolute right-3 top-3 z-10 !bg-white !border-0 rounded-md shadow-md transition-all duration-200 hover:scale-110 hover:shadow-lg"
             [product]="product"
             [isFavorites]="true"
         /></app-product-card>
@@ -30,8 +30,8 @@ import { RouterLink } from '@angular/router';
       </div>
       <div class="flex justify-center my-12">
         <button
-          class="!text-gray-900 hover:!bg-gray-900 hover:!text-white !rounded-md"
-          matButton="outlined"
+          class="!bg-gray-900 hover:!bg-gray-900 hover:!text-white !rounded-md !min-w-[200px]"
+          matButton="filled"
           (click)="store.clearWishlist()"
         >
           Clear Favourites
