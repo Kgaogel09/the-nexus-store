@@ -12,7 +12,7 @@ import { MatIcon } from '@angular/material/icon';
       matIconButton
       [class]="getIconColor()"
       (click)="toggleWishlist(product())"
-      class="h-10 !bg-white !border-0 shadow-md flex items-center justify-center cursor-pointer transition-all duration-200 hover:scale-110 hover:shadow-lg"
+      class="h-10 flex items-center justify-center cursor-pointer"
     >
       <mat-icon
         aria-hidden="false"
@@ -38,9 +38,9 @@ export class FavoriteButton {
 
   getIconColor(): string {
     if (!this.isFavorites()) {
-      return this.isInWishlist() ? '!text-emerald-500' : '!text-gray-400';
+      return this.isInWishlist() ? '!text-red-400' : '!text-gray-600';
     }
-    return '!text-red-500';
+    return '!text-slate-500';
   }
 
   toggleWishlist(product: Product) {
