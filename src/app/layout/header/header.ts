@@ -15,7 +15,7 @@ import { Store } from '../../store/store';
       <div class="max-w-[1440px] mx-auto w-full flex justify-between items-center">
         <a href="#" class="text-xl font-bold">The Nexus</a>
         <mat-form-field appearance="fill">
-          <mat-icon>search</mat-icon>
+          <mat-icon class="small" fontIcon="search" />
           <input
             type="search"
             matInput
