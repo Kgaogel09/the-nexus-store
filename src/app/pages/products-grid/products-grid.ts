@@ -24,28 +24,30 @@ type SortType = 'name' | 'price' | 'inStock' | 'default';
     FavoriteButton,
   ],
   template: `
-    <div class="flex justify-between items-center my-6">
-      <mat-nav-list class="!flex gap-3">
-        @for (category of categories(); track category) { @let isActive = category ===
-        this.category();
-        <mat-list-item
-          [routerLink]="['/products', category]"
-          [activated]="isActive"
-          class="!rounded-md !w-auto border border-gray-900 !h-[40px] capitalize"
-          [class.!bg-gray-900]="isActive"
-          [class.!bg-white]="!isActive"
-        >
-          <span
-            matListItemTitle
-            class="!font-medium"
-            [class.!text-gray-900]="!isActive"
-            [class.!text-white]="isActive"
+    <div class="flex justify-between items-center my-6 flex-wrap md:flex-nowrap">
+      <div class="md:!overflow-hidden !overflow-x-auto !touch-auto w-fit px-4 md:px-0">
+        <mat-nav-list class="!flex !gap-3 !min-w-max md:!min-w-0">
+          @for (category of categories(); track category) { @let isActive = category ===
+          this.category();
+          <mat-list-item
+            [routerLink]="['/products', category]"
+            [activated]="isActive"
+            class="!rounded-md md:!w-auto !w-full border border-gray-900 !h-[40px] capitalize  w-fit"
+            [class.!bg-gray-900]="isActive"
+            [class.!bg-white]="!isActive"
           >
-            {{ category === 'all' ? 'all categories' : category }}
-          </span>
-        </mat-list-item>
-        }
-      </mat-nav-list>
+            <span
+              matListItemTitle
+              class="!font-medium"
+              [class.!text-gray-900]="!isActive"
+              [class.!text-white]="isActive"
+            >
+              {{ category === 'all' ? 'all categories' : category }}
+            </span>
+          </mat-list-item>
+          }
+        </mat-nav-list>
+      </div>
 
       <div class="flex items-center">
         <button
@@ -74,32 +76,35 @@ type SortType = 'name' | 'price' | 'inStock' | 'default';
       </div>
     </div>
 
-    <h1 class="text-2xl font-bold text-gray-900 capitalize">
-      {{ category() === 'all' ? 'all categories' : category() }}
-    </h1>
-    <p class="text-base text-gray-600">Viewing {{ sortedProducts().length }} products</p>
-    <div class="responsive-grid mt-6">
-      @for(product of visibleProducts(); track product.id) {
-      <app-product-card [product]="product"
-        ><app-favorite-button
-          class="!absolute right-3 top-3 z-10 !bg-white !border-0 rounded-md shadow-md transition-all duration-200 hover:scale-110 hover:shadow-lg"
-          [product]="product"
-          [isFavorites]="false"
-          [style.view-transition-name]="'favorite-button' + product.id"
-      /></app-product-card>
+    <div class="px-4 md:px-0">
+      <h1 class="text-2xl font-bold text-gray-900 capitalize">
+        {{ category() === 'all' ? 'all categories' : category() }}
+      </h1>
+      <p class="text-base text-gray-600">Viewing {{ sortedProducts().length }} products</p>
+      <div class="responsive-grid mt-6">
+        @for(product of visibleProducts(); track product.id) {
+        <app-product-card [product]="product"
+          ><app-favorite-button
+            class="!absolute right-3 top-3 z-10 !bg-white !border-0 rounded-md shadow-md transition-all duration-200 hover:scale-110 hover:shadow-lg"
+            [product]="product"
+            [isFavorites]="false"
+            [style.view-transition-name]="'favorite-button' + product.id"
+        /></app-product-card>
+        }
+      </div>
+      @if (visibleCount() < sortedProducts().length) {
+      <div class="flex justify-center my-12">
+        <button
+          class="!bg-gray-900 hover:!bg-gray-900 hover:!text-white !rounded-md !py-3 !min-w-[200px]"
+          matButton="filled"
+          (click)="loadMore()"
+        >
+          Load More
+        </button>
+      </div>
+
       }
     </div>
-    @if (visibleCount() < sortedProducts().length) {
-    <div class="flex justify-center my-12">
-      <button
-        class="!bg-gray-900 hover:!bg-gray-900 hover:!text-white !rounded-md !py-3 !min-w-[200px]"
-        matButton="filled"
-        (click)="loadMore()"
-      >
-        Load More
-      </button>
-    </div>
-    }
   `,
   styles: ``,
 })

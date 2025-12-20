@@ -11,7 +11,7 @@ import { RouterLink } from '@angular/router';
   selector: 'app-favourites',
   imports: [ProductCard, BackButton, FavoriteButton, MatButton, MatIcon, RouterLink],
   template: `
-    <div class="flex flex-col justify-between gap-4 my-6">
+    <div class="flex flex-col justify-between gap-4 my-6 px-4 md:px-0">
       <app-back-button label="continue shopping" navigateTo="/products/all" />
       @if (store.wishlistCount() > 0 ) {
       <div class="flex justify-between items-center mb-6">

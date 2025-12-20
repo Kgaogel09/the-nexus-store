@@ -14,7 +14,7 @@ import { Store } from '../../store/store';
     <mat-toolbar class="w-full !py-10 shadow-sm">
       <div class="max-w-[1440px] mx-auto w-full flex justify-between items-center">
         <a href="#" class="text-xl font-bold">The Nexus</a>
-        <mat-form-field appearance="fill">
+        <mat-form-field appearance="fill" class="!hidden md:!block !flex-1 !max-w-md mx-8">
           <mat-icon class="small" fontIcon="search" />
           <input
             type="search"
