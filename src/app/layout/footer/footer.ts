@@ -10,7 +10,10 @@ import { MatIcon } from '@angular/material/icon';
         <div class="flex flex-col md:flex-row justify-between items-center">
           <div class="mb-4 md:mb-0">
             <div class="flex items-center gap-2">
-              <a href="#" class="text-xl font-bold">The Nexus</a>
+              <a href="#" class="text-xl font-bold text-center"
+                >The Nexus <br />
+                <small class="text-xs font-light">Connection. Discovery. Retail. </small></a
+              >
             </div>
           </div>
 
