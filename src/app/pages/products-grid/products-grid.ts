@@ -7,6 +7,7 @@ import { MatIcon } from '@angular/material/icon';
 import { MatButton } from '@angular/material/button';
 import { Store } from '../../store/store';
 import { FavoriteButton } from '../../components/favorite-button/favorite-button';
+import { SearchInput } from '../../components/search-input/search-input';
 
 type SortType = 'name' | 'price' | 'inStock' | 'default';
 
@@ -22,9 +23,41 @@ type SortType = 'name' | 'price' | 'inStock' | 'default';
     MatIcon,
     MatButton,
     FavoriteButton,
+    SearchInput,
   ],
   template: `
-    <div class="flex justify-between items-center my-6 flex-wrap md:flex-nowrap">
+    <div
+      class="flex md:flex-row-reverse justify-between items-center my-6 flex-wrap md:flex-nowrap"
+    >
+      <div class="flex items-center w-full md:w-auto gap-4 px-2">
+        <app-search-input class="md:!hidden !block !flex-1" />
+        <div class="flex flex-1 justify-end items-center">
+          <button
+            [hidden]="sortedProducts().length <= 1"
+            matButton
+            [matMenuTriggerFor]="sortMenu"
+            class="!text-gray-900 !p-0"
+          >
+            <div class="flex items-center gap-1 font-medium capitalize">
+              <span> Sort by {{ getSortLabel() }}</span>
+              <mat-icon fontIcon="keyboard_arrow_down"></mat-icon>
+            </div>
+          </button>
+          <mat-menu #sortMenu="matMenu">
+            @for (option of sortOptions; track option.value) {
+            <button mat-menu-item (click)="setSort(option.value)">
+              <div class="flex justify-between items-center w-full gap-4">
+                <span>{{ option.label }}</span>
+                @if (sortBy() === option.value) {
+                <mat-icon class="!text-base !m-0 !p-0">check_small</mat-icon>
+                }
+              </div>
+            </button>
+            }
+          </mat-menu>
+        </div>
+      </div>
+
       <div class="md:!overflow-hidden !overflow-x-auto !touch-auto w-fit px-4 md:px-0">
         <mat-nav-list class="!flex !gap-3 !min-w-max md:!min-w-0">
           @for (category of categories(); track category) { @let isActive = category ===
@@ -47,32 +80,6 @@ type SortType = 'name' | 'price' | 'inStock' | 'default';
           </mat-list-item>
           }
         </mat-nav-list>
-      </div>
-
-      <div class="flex items-center">
-        <button
-          [hidden]="sortedProducts().length <= 1"
-          matButton
-          [matMenuTriggerFor]="sortMenu"
-          class="!text-gray-900"
-        >
-          <div class="flex items-center gap-2 font-medium capitalize">
-            <span> Sort by {{ getSortLabel() }}</span>
-            <mat-icon fontIcon="keyboard_arrow_down"></mat-icon>
-          </div>
-        </button>
-        <mat-menu #sortMenu="matMenu">
-          @for (option of sortOptions; track option.value) {
-          <button mat-menu-item (click)="setSort(option.value)">
-            <div class="flex justify-between items-center w-full gap-4">
-              <span>{{ option.label }}</span>
-              @if (sortBy() === option.value) {
-              <mat-icon class="!text-base !m-0 !p-0">check_small</mat-icon>
-              }
-            </div>
-          </button>
-          }
-        </mat-menu>
       </div>
     </div>
 
@@ -186,10 +193,14 @@ export class ProductsGrid {
   getSortLabel(): string {
     try {
       const option = this.sortOptions.find((opt) => opt.value === this.sortBy());
-      return option?.label || 'Sort';
+      if (option?.label === 'Our picks') {
+        return '';
+      }
+
+      return option?.label || ''; // Return empty string instead of 'Sort'
     } catch (error) {
       console.error('Error getting sort label:', error);
-      return 'Sort';
+      return '';
     }
   }
 
