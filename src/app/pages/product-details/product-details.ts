@@ -18,10 +18,10 @@ import { MatIconButton, MatAnchor } from '@angular/material/button';
     MatAnchor,
   ],
   template: `
-    <div class="flex flex-col py-6">
+    <div class="flex flex-col gap-4 py-6 px-4 md:px-0">
       <app-back-button label="continue shopping" [navigateTo]="backRoute()" />
       @if (store.selectedItem(); as item){
-      <div class="flex gap-8 my-8">
+      <div class="flex flex-col md:flex-row gap-8">
         <img
           [src]="item.imageUrl"
           [alt]="item.name"
