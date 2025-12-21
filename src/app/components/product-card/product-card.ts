@@ -3,15 +3,17 @@ import { Product } from '../../models/products';
 import { DecimalPipe } from '@angular/common';
 import { Store } from '../../store/store';
 import { RouterLink } from '@angular/router';
+import { MatCardModule } from '@angular/material/card';
 
 @Component({
   selector: 'app-product-card',
-  imports: [DecimalPipe, RouterLink],
+  imports: [DecimalPipe, RouterLink, MatCardModule],
   template: `
-    <div
-      class="cursor-pointer overflow-hidden flex flex-col h-full relative transition-all duration-200 ease-out hover:-translate-y-1 hover:shadow-sm"
+    <mat-card
+      class="!rounded-none !bg-transparent !shadow-none cursor-pointer overflow-hidden flex flex-col h-full relative transition-all duration-200 ease-out hover:-translate-y-1 hover:!shadow-sm"
     >
       <img
+        mat-card-image
         [src]="product().imageUrl"
         alt="{{ product().name }} product image"
         class="w-full h-[450px] object-cover"
@@ -23,8 +25,8 @@ import { RouterLink } from '@angular/router';
 
       <ng-content />
 
-      <div
-        class="flex flex-col flex-1 py-8 gap-2 px-2"
+      <mat-card-content
+        class="!flex !flex-col !flex-1 !py-8 !gap-2"
         [tabindex]="product().id"
         role="button"
         [routerLink]="['/product', product().id]"
@@ -38,13 +40,9 @@ import { RouterLink } from '@angular/router';
           {{ stockStatus() }}
         </div>
 
-        <div class="flex items-center justify-between mt-auto">
-          <span class="font-medium text-gray-900"
-            >{{ product().price | number : '1.2-2' }} ZAR</span
-          >
-        </div>
-      </div>
-    </div>
+        <div class="font-medium text-gray-900">{{ product().price | number : '1.2-2' }} ZAR</div>
+      </mat-card-content>
+    </mat-card>
   `,
   styles: ``,
 })
