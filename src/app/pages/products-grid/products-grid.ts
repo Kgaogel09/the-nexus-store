@@ -27,9 +27,9 @@ type SortType = 'name' | 'price' | 'inStock' | 'default';
   ],
   template: `
     <div
-      class="flex md:flex-row-reverse justify-between items-center my-6 flex-wrap md:flex-nowrap"
+      class="flex md:flex-row-reverse justify-between items-center md:my-6 flex-wrap md:flex-nowrap"
     >
-      <div class="flex items-center w-full md:w-auto gap-4 px-2">
+      <div class="flex items-center w-full md:w-auto gap-4 px-4">
         <app-search-input class="md:!hidden !block !flex-1" />
         <div class="flex flex-1 justify-end items-center">
           <button
