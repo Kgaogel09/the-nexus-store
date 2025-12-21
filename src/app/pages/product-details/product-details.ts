@@ -27,6 +27,8 @@ import { MatIconButton, MatAnchor } from '@angular/material/button';
           [alt]="item.name"
           class="w-[500px] h-[500px] object-cover"
           [style.view-transition-name]="'product-image' + item.id"
+          loading="lazy"
+          decoding="async"
         />
         <div class="flex-1">
           <div class="text-xs rounded-xl bg-gray-100 px-2 py-1 w-fit mb-2">

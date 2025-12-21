@@ -17,6 +17,8 @@ import { RouterLink } from '@angular/router';
         class="w-full h-[450px] object-cover"
         [routerLink]="['/product', product().id]"
         [style.view-transition-name]="'product-image' + product().id"
+        loading="lazy"
+        decoding="async"
       />
 
       <ng-content />
