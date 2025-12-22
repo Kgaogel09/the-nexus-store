@@ -14,7 +14,9 @@ import { Store } from '../../store/store';
       matIconButton
       [attr.aria-label]="isAdmin() ? 'Revoke Admin' : 'Grant Admin'"
     >
-      <mat-icon>{{ isAdmin() ? 'admin_panel_settings' : 'person' }}</mat-icon>
+      <mat-icon [style.view-transition-name]="'admin-icon'">{{
+        isAdmin() ? 'admin_panel_settings' : 'person'
+      }}</mat-icon>
     </button>
     <button
       [matBadge]="store.wishlistCount()"
@@ -23,7 +25,7 @@ import { Store } from '../../store/store';
       routerLink="/favorites"
       aria-label="Favorites"
     >
-      <mat-icon>favorite</mat-icon>
+      <mat-icon [style.view-transition-name]="'favorite-icon'">favorite</mat-icon>
     </button>
   `,
   styles: ``,

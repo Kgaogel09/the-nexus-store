@@ -60,7 +60,7 @@ import { MatIconButton, MatAnchor } from '@angular/material/button';
           <div class="flex items-center gap-3 mb border-b border-gray-200 py-4">
             <button
               [disabled]="!item.inStock"
-              class="w-2/3 gap-2 items-center !bg-gray-900"
+              class="w-2/3 gap-2 items-center !bg-gray-900 disabled:!bg-gray-200 disabled:!text-gray-500"
               matButton="filled"
             >
               <mat-icon fontIcon="shopping_cart" />Add to cart

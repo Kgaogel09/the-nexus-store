@@ -20,6 +20,7 @@ import { RouterLink } from '@angular/router';
             height="130"
             loading="lazy"
             decoding="async"
+            [style.view-transition-name]="'site-logo'"
           />
         </a>
         <app-search-input class="!hidden md:!block !max-w-md !flex-1" />
